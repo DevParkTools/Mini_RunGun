@@ -81,11 +81,27 @@ function updFly(){
   if(shake>0)shake*=.86;
   if(fw>0)fw--;
 }
+let flyAir=null;
+function drawFlyAir(t){
+  if(!flyAir)flyAir=[DPGfx.sky({top:'#3f97e6',low:'#e2f4ff',sun:'#fff4cc',x:.72,y:.2,mie:.6}),DPGfx.cloud(4,'#ffffff','#9ab8de'),DPGfx.cloud(9,'#ffffff','#86a8d6'),DPGfx.cloud(21,'#ffffff','#a8c4e6')];
+  cx.drawImage(flyAir[0],0,-OY,W,VH);
+  for(let i=0;i<7;i++){
+    const z=i/6,w=220+z*330,v=.5+z*2.2;
+    const x=W-((t*v+i*271)%(W+w));
+    cx.globalAlpha=.6+z*.35;
+    cx.drawImage(flyAir[1+i%3],x,40-OY+((i*97)%300)*VH/H+z*(90+OY),w,w*.5);
+  }
+  cx.globalAlpha=1;
+  DPGfx.flare(cx,W*.72,VH*.2-OY,W*.45,H*.55,95,.6,'#fff0c0');
+}
 const FLYBG=['#5ab0ea','#72bff0','#8accf4','#a2d8f8','#bae4fb','#d2effd'];
 function drawFly(){
   const F=FLY;
-  for(let i=0;i<6;i++){cx.fillStyle=FLYBG[i];cx.fillRect(0,i*H/6,W,H/6+1);}
-  cx.fillStyle='#7ec8f0';disc(W*.7-F.t*.05,H+180,300);
+  if(DPGfx.on)drawFlyAir(F.t);
+  else{
+    for(let i=0;i<6;i++){cx.fillStyle=FLYBG[i];cx.fillRect(0,-OY+i*VH/6,W,VH/6+1);}
+    cx.fillStyle='#7ec8f0';disc(W*.7-F.t*.05,H+OY+180,300);
+  }
   for(const q of STARS){cx.fillStyle='#ffffff';cx.fillRect((q[0]-F.t*q[2]*2%W+W)%W,q[1],q[2]*3,2);}
   cx.save();if(shake>.5)cx.translate((rnd()-.5)*shake,(rnd()-.5)*shake);
   for(const e of F.en)blit(e.k?MINES[(frame>>3)&3][0]:DRONES[(frame>>2)&3],e.x,e.y+(e.k?0:12));
@@ -103,15 +119,18 @@ function drawFly(){
   for(const b of F.eb){cx.fillStyle='#ff3a5a';disc(b.x,b.y,7);cx.fillStyle='#ffe0e8';disc(b.x,b.y,3);}
   drawFx();
   cx.restore();
+  if(fw>0&&DPGfx.on)DPGfx.radial(cx,F.s[0].x*RS,(F.s[0].y+OY)*RS,Math.min(.6,fw/13));
+  cx.save();cx.translate(0,-OY);cx.scale(HS,HS);
   T('1P '+score,20,36,24,GLD,'left','#2a1204',2);
   T('목숨 '+Math.max(lives,0)+'   폭탄 '+F.s[0].bombs,20,66,16,LBL,'left','#2b1d1a',1.5);
-  if(P2&&F.s[1])T('2P 목숨 '+Math.max(P2.l,0)+'   폭탄 '+F.s[1].bombs,W-20,36,16,LBL,'right','#2b1d1a',1.5);
-  if(F.t<180)T('살충제 타고 추격전! 이동 + 사격 + 폭탄',W/2,120,28,GLD,'center','#2a1204',2);
+  if(P2&&F.s[1])T('2P 목숨 '+Math.max(P2.l,0)+'   폭탄 '+F.s[1].bombs,HW-20,36,16,LBL,'right','#2b1d1a',1.5);
+  if(F.t<180)T('살충제 타고 추격전! 이동 + 사격 + 폭탄',HW/2,120,28,GLD,'center','#2a1204',2);
   if(B&&B.hp>0){
-    cx.fillStyle='#3a0c0c';cx.fillRect(W/2-200,H-36,400,14);
-    cx.fillStyle='#e23b3b';cx.fillRect(W/2-200,H-36,400*clamp(B.hp/B.mx,0,1),14);
-    T('날아다니는 여왕',W/2,H-48,14,LBL,'center','#2b1d1a',1.5);
+    cx.fillStyle='#3a0c0c';cx.fillRect(HW/2-200,HH-36,400,14);
+    cx.fillStyle='#e23b3b';cx.fillRect(HW/2-200,HH-36,400*clamp(B.hp/B.mx,0,1),14);
+    T('날아다니는 여왕',HW/2,HH-48,14,LBL,'center','#2b1d1a',1.5);
   }
+  cx.restore();
   if(st==='cont'){
     cx.fillStyle='rgba(0,0,0,.6)';cx.fillRect(0,0,W,H);
     T('이어하기  '+Math.ceil(contT/60),W/2,H/2,48,GLD,'center','#2a1204',3);

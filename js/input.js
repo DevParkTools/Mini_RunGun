@@ -14,7 +14,7 @@ addEventListener('keyup',e=>{const k=kmap2[e.code];if(k)inp2[k]=0;});
 addEventListener('blur',()=>{for(const k in inp2)inp2[k]=0;});
 addEventListener('keyup',e=>{const k=kmap[e.code];if(k){inp[k]=0;e.preventDefault();}});
 addEventListener('blur',()=>{for(const k of KEYS)inp[k]=0;});
-cv.addEventListener('pointerdown',e=>{ac();tapped=true;const r=cv.getBoundingClientRect();tapX=e.offsetX/cv.clientWidth*W;tapY=e.offsetY/cv.clientHeight*H;});
+cv.addEventListener('pointerdown',e=>{ac();tapped=true;const r=cv.getBoundingClientRect();tapX=e.offsetX/cv.clientWidth*W;tapY=e.offsetY/cv.clientHeight*VH-OY;});
 
 function vib(ms){if(SET.vib&&navigator.vibrate)navigator.vibrate(ms);}
 const btnDefs=[['jump','점프'],['fire','칙칙'],['bomb','폭탄'],['slide','슬쩍'],['out','하차']];
@@ -67,10 +67,11 @@ function fit(){
   const vw=innerWidth,vh=innerHeight,p=vh>vw;
   stage.style.width=vw+'px';stage.style.height=vh+'px';
   let w,h;
-  if(p){w=vw;h=vw*H/W;}else{const r=Math.min(vw/W,vh/H);w=W*r;h=H*r;}
+  VH=H;PZ=0;
+  if(p){VH=Math.round(clamp((vh-60)/vw*W,H,864));PZ=VH/H;VZ=PZ;w=vw;h=vw*VH/W;}else{VZ=1;VX=0;const r=Math.min(vw/W,vh/H);w=W*r;h=H*r;}
   cv.style.width=w+'px';cv.style.height=h+'px';
   RS=Math.max(1,Math.min(3,w*DPQuality.ratio/W));
-  const pw=Math.round(W*RS),ph=Math.round(H*RS);
+  const pw=Math.round(W*RS),ph=Math.round(VH*RS);OY=(VH-H)/2;HS=p?1.5:1;HW=W/HS;HH=VH/HS;
   if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;if(typeof st!=='undefined'&&last)draw();}
   wrap.style.alignItems=p?'flex-start':'center';
   layoutPad(vw,vh,p);

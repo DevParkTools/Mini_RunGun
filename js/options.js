@@ -16,6 +16,7 @@ DPSettings.setup({
     optRow('sound','range','효과음','sfx',{done:()=>sfx('hit')}),
     optRow('sound','toggle','소리 끄기','mute'),
     optRow('screen','toggle','화면 흔들림','shake'),
+    DPGfx.row,
     optRow('control','range','버튼 크기','bsz',{min:.8,max:1.25,when:optTouch.when}),
     optRow('control','range','버튼 진하기','bop',{min:.2,max:1,when:optTouch.when}),
     optRow('control','toggle','왼손 모드','left',optTouch),

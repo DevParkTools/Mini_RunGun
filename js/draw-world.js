@@ -1,3 +1,4 @@
+const RIBC={1:['#ff9a3a',7],5:['#ff9a3a',9],7:['#a8c890',4],10:['#5adcff',8],12:['#c8d0dc',8],14:['#ffe27a',5],15:['#ff7a1f',6],16:['#46e0ff',6],17:['#c8f0ff',6]};
 function drawWorld(){
   drawForkZone();
   drawFork();
@@ -41,8 +42,15 @@ function drawWorld(){
   for(let i=0;i<en.length;i++)drawEn(en[i]);
   drawPlayer();
   if(P2){withP2(drawPlayer);T('2P',P2.p.x,P2.p.y-66,14,'#7af0ff','center','#2b1d1a',1.5);}
+  const rib=DPGfx.on;
   for(let i=0;i<bul.length;i++){
     const b=bul[i];
+    const rc=rib&&RIBC[b.k];
+    if(rc){
+      if(!b.rb)b.rb=new DPGfx.Ribbon(10);
+      b.rb.push(b.x,b.y);
+      b.rb.draw(cx,rc[1],rc[0],.6,'#ffffff');
+    }
     if(b.k===0){cx.fillStyle=b.own?'#ffe066':'#ff7a5a';cx.fillRect(b.x-3,b.y-2,6,4);}
     else if(b.k===14){cx.save();cx.translate(b.x,b.y);cx.rotate(Math.atan2(b.vy,b.vx));for(let j=3;j>=1;j--){cx.fillStyle='rgba(255,230,120,'+(.18*j)+')';cx.fillRect(-j*7-2,-2,4,4);}cx.fillStyle='#fffbe0';cx.fillRect(-7,-2,14,4);cx.fillStyle='#ffb22e';cx.fillRect(3,-1,3,3);cx.restore();}
     else if(b.k===15){cx.save();cx.translate(b.x,b.y);cx.rotate(Math.atan2(b.vy,b.vx));cx.fillStyle='rgba(255,120,30,.45)';cx.fillRect(-20,-3,20,6);cx.fillStyle=OL;cx.fillRect(-8,-3.5,16,7);cx.fillStyle='#ff7a1a';cx.fillRect(-7,-2.5,14,5);cx.fillStyle='#fff0a0';cx.fillRect(-5,-1,10,2);cx.restore();}

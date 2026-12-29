@@ -1,3 +1,4 @@
+const viewL=()=>PZ?cam+VX:cam,viewR=()=>PZ?cam+VX+W/VZ:cam+W;
 function aiGrunt(e){
   if(e.dead>0){deadFall(e);return;}
   if(e.para){
@@ -8,7 +9,7 @@ function aiGrunt(e){
   }
   const dx=P.x-e.x;
   if(e.st!==2)e.face=dx<0?-1:1;
-  const vis=e.x<cam+W-24&&e.x>cam+8;
+  const vis=e.x<viewR()-24&&e.x>viewL()+8;
   e.anim+=.22;
   const near=P.dead<=0&&Math.abs(dx)<46&&Math.abs(P.y-e.y)<50;
   if(e.st===0){
@@ -42,17 +43,17 @@ function aiDrone(e){
   e.t++;e.anim+=.5;
   e.x-=1.5;e.face=-1;
   if(e.x<cam-90)e.rm=true;
-  const vis=e.x<cam+W-24&&e.x>cam+8;
+  const vis=e.x<viewR()-24&&e.x>viewL()+8;
   if(vis&&e.t%150===100){mk(e.x,e.y,e.face*.6,2,4,0,1,200,.2,42);sfx('eshot');e.fz=8;}
 }
 function aiShield(e){
   if(e.dead>0){deadFall(e);return;}
   const dx=P.x-e.x;
   e.face=dx<0?-1:1;e.anim+=.14;e.t++;
-  const vis=e.x<cam+W-24&&e.x>cam+8;
+  const vis=e.x<viewR()-24&&e.x>viewL()+8;
   if(e.bl>0)e.bl--;
   const near=P.dead<=0&&Math.abs(dx)<50&&Math.abs(P.y-e.y)<50;
-  if(!vis)e.vx=e.x<cam+8?1.6:-1.6;
+  if(!vis)e.vx=e.x<viewL()+8?1.6:-1.6;
   else e.vx=near||Math.abs(dx)<110?0:e.face*.95;
   if(near&&e.t%44===22){hitPlayer(1);sfx('knife');e.fz=6;}
   else if(vis&&!near&&e.t>=e.cd){
@@ -67,7 +68,7 @@ function aiShield(e){
 function aiHopper(e){
   e.t++;if(e.ch>0)e.ch--;
   e.face=P.x<e.x?-1:1;
-  const vis=e.x<cam+W-24&&e.x>cam+8;
+  const vis=e.x<viewR()-24&&e.x>viewL()+8;
   if(e.y>=GY&&e.vy>=0){
     e.y=GY;e.vy=0;e.vx=0;
     if(e.jp){e.jp=0;puff(e.x,GY-2,4,'#e6c47e',2,16,-.02);}
@@ -81,8 +82,8 @@ function aiHopper(e){
 function aiBaz(e){
   if(e.dead>0){deadFall(e);return;}
   e.face=P.x<e.x?-1:1;
-  const vis=e.x<cam+W-24&&e.x>cam+8;
-  if(!vis&&e.dead<=0)e.x+=e.x<cam+8?1.6:-1.6;
+  const vis=e.x<viewR()-24&&e.x>viewL()+8;
+  if(!vis&&e.dead<=0)e.x+=e.x<viewL()+8?1.6:-1.6;
   if(vis){
     e.t++;
     if(e.t>=e.cd){
@@ -101,7 +102,7 @@ function aiCrab(e){
   if(e.dead>0){deadFall(e);return;}
   const dx=P.x-e.x;
   e.face=dx<0?-1:1;e.anim+=.2;e.t++;
-  const vis=e.x<cam+W-24&&e.x>cam+8;
+  const vis=e.x<viewR()-24&&e.x>viewL()+8;
   const near=P.dead<=0&&Math.abs(dx)<62&&Math.abs(P.y-e.y)<46;
   e.vx=near?0:e.face*1.05;
   if(near&&e.t%38===20){hitPlayer(1);sfx('knife');e.fz=8;}
@@ -182,7 +183,7 @@ function aiTank(e){
   e.face=P.x<e.x?-1:1;
   const stop=cam+W-170;
   e.x-=e.x>stop?.9:.3;
-  const vis=e.x<cam+W-24&&e.x>cam+8;
+  const vis=e.x<viewR()-24&&e.x>viewL()+8;
   if(vis&&e.t%120===60){
     const vx=clamp((P.x-e.x)/60,-7,7);
     mk(e.x+e.face*60,e.y-50,vx,-8.5,4,0,1,220,.28,58);sfx('rocket');e.fz=6;

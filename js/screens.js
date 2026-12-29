@@ -1,6 +1,23 @@
+const RAYX=[166,333,437,529,580,638,689,743,797,863,939,1060],PLANK=[[120,-40],[340,-20],[560,10],[800,40]];
+function titleEdge(){
+  const y=-OY,k=(560-y)/560;
+  cx.fillStyle='#ffc11e';cx.fillRect(0,y,W,OY+1);
+  cx.fillStyle='#ffd24a';
+  for(let i=0;i<RAYX.length;i+=2){
+    const a=RAYX[i],b=RAYX[i+1];
+    cx.beginPath();cx.moveTo(a,1);cx.lineTo(b,1);cx.lineTo(675+(b-675)*k,y);cx.lineTo(675+(a-675)*k,y);cx.fill();
+  }
+  cx.fillStyle='#2b1d1a';cx.beginPath();cx.moveTo(459,1);cx.quadraticCurveTo(512,-9,530,1);cx.fill();
+  cx.fillStyle='#d9a05f';cx.fillRect(0,H-1,W,OY+1);
+  cx.strokeStyle='#b0793f';cx.lineWidth=4;
+  for(const q of PLANK){cx.beginPath();cx.moveTo(q[0]+q[1],H-1);cx.lineTo(q[0]+q[1]*(1+OY/70),H+OY);cx.stroke();}
+}
 function drawTitle(){
   const s=1+Math.max(0,14-titleT)*.02;
-  cx.drawImage(TTL,W/2-W*s/2,H/2-H*s/2,W*s,H*s);
+  cx.save();cx.translate(W/2,H/2);cx.scale(s,s);cx.translate(-W/2,-H/2);
+  if(PZ)titleEdge();
+  cx.drawImage(TTL,0,0,W,H);
+  cx.restore();
   if(titleT>20&&((frame>>5)&1))BIG('ps','눌러서 잡으러 가기',44,ORG_STOPS,466);
 }
 function line(x1,y1,x2,y2){

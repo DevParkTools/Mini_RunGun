@@ -38,7 +38,7 @@ function hud(){
     cx.fillStyle='#f2704e';cx.fillRect(19,52,170,4);
   }
   T('1P='+Math.max(lives,0),20,80,14,GLD,'left','#2a1204',1.5);
-  const px=W/2-108,py=6;
+  const px=HW/2-108,py=6;
   panel(px,py,216,62);
   const wc=WCL[p.wp];
   cx.globalAlpha=.16+((wpT>60&&((frame>>2)&1))?.3:0);cx.fillStyle=wc;cx.fillRect(px+4,py+4,102,54);cx.globalAlpha=1;
@@ -53,35 +53,37 @@ function hud(){
   hnum(p.wp?p.ammo:'∞',px+54,py+13,.85,'o','center');
   hnum(p.bombs,px+146,py+13,.85,'o','center');
   cx.fillStyle='#ffe07a';cx.fillRect(px+108,py+6,1,50);
-  T(WPN[p.wp].n,W/2,py+82,14,p.wp?wc:LBL,'center','#2b1d1a',1.5);
-  if(p.tank&&p.hint>0)T('↓ + 하차(E) : 청소기째 돌진',W/2,py+104,16,GLD,'center','#2a1204',1.5);
-  else if(p.zom>0&&p.cd2<=0)T('폭탄 버튼 : 살충제 재채기',W/2,py+104,16,GLD,'center','#2a1204',1.5);
+  T(WPN[p.wp].n,HW/2,py+82,14,p.wp?wc:LBL,'center','#2b1d1a',1.5);
+  if(p.tank&&p.hint>0)T('↓ + 하차(E) : 청소기째 돌진',HW/2,py+104,16,GLD,'center','#2a1204',1.5);
+  else if(p.zom>0&&p.cd2<=0)T('폭탄 버튼 : 살충제 재채기',HW/2,py+104,16,GLD,'center','#2a1204',1.5);
   if(boss&&boss.st>0){
-    cx.fillStyle='#2b1d1a';cx.fillRect(W/2-203,H-58,406,22);
-    cx.fillStyle='#ffe07a';cx.fillRect(W/2-202,H-57,404,20);
-    cx.fillStyle='#3a0c0c';cx.fillRect(W/2-200,H-55,400,16);
+    cx.fillStyle='#2b1d1a';cx.fillRect(HW/2-203,HH-58,406,22);
+    cx.fillStyle='#ffe07a';cx.fillRect(HW/2-202,HH-57,404,20);
+    cx.fillStyle='#3a0c0c';cx.fillRect(HW/2-200,HH-55,400,16);
     const br=clamp(boss.hp/boss.mx,0,1);
-    cx.fillStyle='#f4e0d0';cx.fillRect(W/2-200,H-55,400*bhv,16);
-    cx.fillStyle=boss.fl>0?'#ffc0b0':'#e23b3b';cx.fillRect(W/2-200,H-55,400*br,16);
-    cx.fillStyle='#ff9a8a';cx.fillRect(W/2-200,H-55,400*br,3);
-    T(MS[mis].bn,W/2,H-66,14,LBL,'center','#2b1d1a',1.5);
+    cx.fillStyle='#f4e0d0';cx.fillRect(HW/2-200,HH-55,400*bhv,16);
+    cx.fillStyle=boss.fl>0?'#ffc0b0':'#e23b3b';cx.fillRect(HW/2-200,HH-55,400*br,16);
+    cx.fillStyle='#ff9a8a';cx.fillRect(HW/2-200,HH-55,400*br,3);
+    T(MS[mis].bn,HW/2,HH-66,14,LBL,'center','#2b1d1a',1.5);
   }
-  T('이번 달 살충제 무제한',20,H-12,22,LBL,'left','#2b1d1a');
+  T('이번 달 살충제 무제한',20,HH-12,22,LBL,'left','#2b1d1a');
   for(let i=0;i<Math.min(powN,14);i++){
-    const sx=26+i*18,sy=H-52;
+    const sx=26+i*18,sy=HH-52;
     cx.fillStyle=OL;cx.fillRect(sx-7,sy-2,14,5);cx.fillRect(sx-2,sy-7,5,14);cx.fillRect(sx-5,sy-5,10,10);
     cx.fillStyle='#ffd33d';cx.fillRect(sx-6,sy-1,12,3);cx.fillRect(sx-1,sy-6,3,12);cx.fillRect(sx-4,sy-4,8,8);
     cx.fillStyle='#fff3a0';cx.fillRect(sx-1,sy-3,2,2);
   }
-  panel(W-226,6,208,62);
-  cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(W-226,6,208,62);
-  T('2P',W-122,py+16,14,LBL,'center','#2b1d1a',1.5);
-  if(P2){T(P2.chr.n+'  목숨 '+Math.max(P2.l,0),W-122,py+34,14,GLD,'center','#2a1204',1.5);T(WPN[P2.p.wp].n+' '+(P2.p.wp?P2.p.ammo:'∞')+'  폭탄 '+P2.p.bombs,W-122,py+52,13,LBL,'center','#2b1d1a',1.5);}
-  else if((frame>>5)&1)T('ontouchstart' in window?'용기 충전':', 키로 참가',W-122,py+46,16,GLD,'center','#2a1204',1.5);
+  if(!PZ||P2){
+  panel(HW-226,6,208,62);
+  cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(HW-226,6,208,62);
+  T('2P',HW-122,py+16,14,LBL,'center','#2b1d1a',1.5);
+  if(P2){T(P2.chr.n+'  목숨 '+Math.max(P2.l,0),HW-122,py+34,14,GLD,'center','#2a1204',1.5);T(WPN[P2.p.wp].n+' '+(P2.p.wp?P2.p.ammo:'∞')+'  폭탄 '+P2.p.bombs,HW-122,py+52,13,LBL,'center','#2b1d1a',1.5);}
+  else if((frame>>5)&1)T('ontouchstart' in window?'용기 충전':', 키로 참가',HW-122,py+46,16,GLD,'center','#2a1204',1.5);
+  }
   if(bannerT>0&&!bossOn){
     const im=bimg('m'+mis,'미션 '+(mis+1)+' 출동!',84,ORG_STOPS,DOUT);
     cx.globalAlpha=bannerT<24?bannerT/24:1;
-    cx.drawImage(im,W/2-im.width/SC/2,150,im.width/SC,im.height/SC);
+    cx.drawImage(im,HW/2-im.width/SC/2,150,im.width/SC,im.height/SC);
     cx.globalAlpha=1;
   }
   if(st==='play'&&!bossOn&&bannerT<=0&&lockX<0&&cam<CAMMAX&&idleT>150&&((frame>>4)&1)){
@@ -89,35 +91,35 @@ function hud(){
     for(let i=0;i<en.length;i++){const e=en[i];if(e.dead<=0&&e.x>cam&&e.x<cam+W)c++;}
     if(c===0){
       const gi=bimg('g','전진!',60,ORG_STOPS,DOUT);
-      cx.drawImage(gi,W-gi.width/SC-30,H/2-50,gi.width/SC,gi.height/SC);
+      cx.drawImage(gi,HW-gi.width/SC-30,HH/2-50,gi.width/SC,gi.height/SC);
     }
   }
   if(goT>0&&((frame>>3)&1)){
     const im=bimg('cl','박멸 완료!',44,ORG_STOPS,DOUT);
-    cx.drawImage(im,W/2-im.width/SC/2,170,im.width/SC,im.height/SC);
+    cx.drawImage(im,HW/2-im.width/SC/2,170,im.width/SC,im.height/SC);
     const gi=bimg('g','전진!',60,ORG_STOPS,DOUT);
-    cx.drawImage(gi,W-gi.width/SC-30,H/2-50,gi.width/SC,gi.height/SC);
+    cx.drawImage(gi,HW-gi.width/SC-30,HH/2-50,gi.width/SC,gi.height/SC);
   }
   if(route2T>0&&route2>=0){
     const im=bimg('s'+route2,route2?'루트 C : 윗길 살충제 창고':'루트 D : 먼지 구덩이 돌파',40,ORG_STOPS,DOUT);
     cx.globalAlpha=Math.min(1,route2T/20);
-    cx.drawImage(im,W/2-im.width/SC/2,H-150,im.width/SC,im.height/SC);
+    cx.drawImage(im,HW/2-im.width/SC/2,HH-150,im.width/SC,im.height/SC);
     cx.globalAlpha=1;
   }
   if(routeT>0&&route>=0){
     const im=bimg('r'+mis+route,route?'루트 A : '+FK[mis].a:'루트 B : '+FK[mis].b,40,ORG_STOPS,DOUT);
     cx.globalAlpha=Math.min(1,routeT/20);
-    cx.drawImage(im,W/2-im.width/SC/2,H-150,im.width/SC,im.height/SC);
+    cx.drawImage(im,HW/2-im.width/SC/2,HH-150,im.width/SC,im.height/SC);
     cx.globalAlpha=1;
   }
   if(wpT>0){
     const im=bimg('wp'+wpN,WPN[wpN].n+'!',38,wpN===1?RED_STOPS:ORG_STOPS,DOUT);
     cx.globalAlpha=Math.min(1,wpT/15);
-    cx.drawImage(im,W/2-im.width/SC/2,96-(90-wpT>10?0:(10-(90-wpT))*2),im.width/SC,im.height/SC);
+    cx.drawImage(im,HW/2-im.width/SC/2,96-(90-wpT>10?0:(10-(90-wpT))*2),im.width/SC,im.height/SC);
     cx.globalAlpha=1;
   }
   if(bannerT>0&&bossOn){
     const im=bimg('w','큰 거 나왔다!',72,RED_STOPS,DOUT);
-    cx.drawImage(im,W/2-im.width/SC/2,150,im.width/SC,im.height/SC);
+    cx.drawImage(im,HW/2-im.width/SC/2,150,im.width/SC,im.height/SC);
   }
 }

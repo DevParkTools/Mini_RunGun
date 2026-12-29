@@ -38,6 +38,6 @@ const mp=DPMulti.setup({
 DPRotate.button({css:'left:12px;top:10px',when:()=>st==='title'&&!DPSettings.isOpen&&!mp.busy});
 {
   const s=document.createElement('style');
-  s.textContent='@media(orientation:portrait){.launch{right:80px!important}.hud{top:calc(56.25vw + 72px)!important}}';
+  s.textContent='@media(orientation:portrait){.launch{right:80px!important}.hud{top:calc(min(90vw,100vh - 60px) + 72px)!important}}';
   document.getElementById('dp-multi').shadowRoot.appendChild(s);
 }

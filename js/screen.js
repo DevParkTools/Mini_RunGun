@@ -1,4 +1,4 @@
-const W=960,H=540,SC=2,GY=440;let RS=2; let LEN=7000,CAMMAX=LEN-W;
+const W=960,H=540,SC=2,GY=440;let RS=2,VH=H,OY=0,HS=1,HW=W,HH=H,PZ=0,VZ=1,VX=0; let LEN=7000,CAMMAX=LEN-W;
 function pix(g){
   const o=g.fillRect.bind(g);
   g.fillRect=(x,y,w,h)=>{
