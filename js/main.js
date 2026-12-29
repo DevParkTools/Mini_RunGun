@@ -28,13 +28,12 @@ function draw(){
   cx.save();
   if(PZ){cx.translate(-VX*VZ,VH-H*VZ);cx.scale(VZ,VZ);}
   drawBG();
-  const sh=SET.shake&&shake>.5?shake:0,sx=(rnd()-.5)*sh,sy=(rnd()-.5)*sh;
+  const sh=SET.shake&&shake>.5?shake*.4:0,sx=(rnd()-.5)*sh,sy=(rnd()-.5)*sh;
   cx.translate(Math.round((-cam+sx)*RS)/RS,Math.round(sy*RS)/RS);
   drawWorld();
   if(st==='drop')drawDrop();
   cx.restore();
   if(PZ&&VH-H*VZ>1)topFill(VH-H*VZ);
-  if(fw>0&&DPGfx.on)DPGfx.radial(cx,(blurX-cam-VX)*VZ*RS,(VH-H*VZ+blurY*VZ)*RS,Math.min(.6,fw/13));
   cx.save();cx.scale(HS,HS);hud();cx.restore();
   cx.translate(0,OY);
   if(st==='card'){
@@ -46,8 +45,8 @@ function draw(){
     TX(MS[mis].n,W/2,320,'L','center');
     cx.globalAlpha=1;
   }
-  if(fw>0){cx.fillStyle='rgba(255,250,230,'+Math.min(.7,fw/16)+')';cx.fillRect(0,-OY,W,VH);}
-  if(clearT>60){cx.fillStyle='rgba(255,255,255,'+Math.min(.8,(clearT-60)/70)+')';cx.fillRect(0,-OY,W,VH);}
+  if(fw>0){cx.fillStyle='rgba(255,250,230,'+Math.min(.12,fw/100)+')';cx.fillRect(0,-OY,W,VH);}
+  if(clearT>60){cx.fillStyle='rgba(255,255,255,'+Math.min(.45,(clearT-60)/120)+')';cx.fillRect(0,-OY,W,VH);}
   if(st==='cont'){
     cx.fillStyle='rgba(0,0,0,.62)';cx.fillRect(0,-OY,W,VH);
     const im=bimg('ct','다시 들어갈까?',92,ORG_STOPS,DOUT);

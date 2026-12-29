@@ -1,4 +1,4 @@
-const STARS=Array.from({length:90},(_,i)=>[(i*263)%W,(i*137)%H,1+(i%3)]);
+const STARS=Array.from({length:24},(_,i)=>[(i*263)%W,(i*137)%H,1+(i%3)]);
 function ship(i){return{i,x:120,y:H/2-40+i*90,inv:150,hp:4,cd:0,bombs:10};}
 function startFly(){
   st='fly';bannerT=0;FLY={t:0,s:[ship(0)],en:[],b:[],eb:[],boss:null,die:0};
@@ -102,8 +102,8 @@ function drawFly(){
     for(let i=0;i<6;i++){cx.fillStyle=FLYBG[i];cx.fillRect(0,-OY+i*VH/6,W,VH/6+1);}
     cx.fillStyle='#7ec8f0';disc(W*.7-F.t*.05,H+OY+180,300);
   }
-  for(const q of STARS){cx.fillStyle='#ffffff';cx.fillRect((q[0]-F.t*q[2]*2%W+W)%W,q[1],q[2]*3,2);}
-  cx.save();if(shake>.5)cx.translate((rnd()-.5)*shake,(rnd()-.5)*shake);
+  for(const q of STARS){cx.fillStyle='#ffffff';cx.fillRect((q[0]-F.t*q[2]*.7%W+W)%W,q[1],2,2);}
+  cx.save();if(SET.shake&&shake>.5)cx.translate((rnd()-.5)*shake*.4,(rnd()-.5)*shake*.4);
   for(const e of F.en)blit(e.k?MINES[(frame>>3)&3][0]:DRONES[(frame>>2)&3],e.x,e.y+(e.k?0:12));
   const B=F.boss;
   if(B)blit(BOSSN[1][B.hp<B.mx*.5?1:0],B.x,B.y+125,B.fl>0&&B.hp>0);
@@ -119,7 +119,6 @@ function drawFly(){
   for(const b of F.eb){cx.fillStyle='#ff3a5a';disc(b.x,b.y,7);cx.fillStyle='#ffe0e8';disc(b.x,b.y,3);}
   drawFx();
   cx.restore();
-  if(fw>0&&DPGfx.on)DPGfx.radial(cx,F.s[0].x*RS,(F.s[0].y+OY)*RS,Math.min(.6,fw/13));
   cx.save();cx.translate(0,-OY);cx.scale(HS,HS);
   T('1P '+score,20,36,24,GLD,'left','#2a1204',2);
   T('목숨 '+Math.max(lives,0)+'   폭탄 '+F.s[0].bombs,20,66,16,LBL,'left','#2b1d1a',1.5);

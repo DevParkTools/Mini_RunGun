@@ -49,7 +49,6 @@ function embers(x,y,n,sp){
 }
 function dropItem(x,y,k){items.push({x,y,k,vy:-5,py:y,t:0});}
 
-let blurX=0,blurY=0;
 function boom(x,y,r,dmg,own){
   if(ex.length<16)ex.push({x,y,r,t:0,sd:rnd()});
   embers(x,y,Math.min(14,4+(r>>3)),2+r*.06);
@@ -58,7 +57,7 @@ function boom(x,y,r,dmg,own){
   if(y>GY-r*1.1)for(let i=0;i<Math.min(10,r>>2);i++)part.push({x:x+(rnd()-.5)*r*1.2,y:GY-2,vx:(rnd()-.5)*4,vy:-1-rnd()*2.5,l:24+rnd()*14,m:38,c:'#e6c47e',s:2+rnd()*3,g:.12});
   sfx('boom');
   shake=Math.max(shake,r>=100?18:r>60?10:5);
-  if(r>=90){fw=Math.max(fw,8);blurX=x;blurY=y;}
+  if(r>=90)fw=Math.max(fw,8);
   if(own===1){
     for(let i=0;i<en.length;i++){
       const e=en[i];
