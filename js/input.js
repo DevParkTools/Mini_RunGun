@@ -16,12 +16,13 @@ addEventListener('keyup',e=>{const k=kmap[e.code];if(k){inp[k]=0;e.preventDefaul
 addEventListener('blur',()=>{for(const k of KEYS)inp[k]=0;});
 cv.addEventListener('pointerdown',e=>{ac();tapped=true;const r=cv.getBoundingClientRect();tapX=e.offsetX/cv.clientWidth*W;tapY=e.offsetY/cv.clientHeight*H;});
 
+function vib(ms){if(SET.vib&&navigator.vibrate)navigator.vibrate(ms);}
 const btnDefs=[['jump','점프'],['fire','칙칙'],['bomb','폭탄'],['slide','슬쩍'],['out','하차']];
 const btns={};
 for(const d of btnDefs){
   const k=d[0],e=document.createElement('div');
   e.className='b';e.textContent=d[1];pad.appendChild(e);btns[k]=e;
-  const on=ev=>{ev.preventDefault();inp[k]=1;e.classList.add('on');ac();};
+  const on=ev=>{ev.preventDefault();inp[k]=1;e.classList.add('on');ac();vib(6);};
   const off=ev=>{ev.preventDefault();inp[k]=0;e.classList.remove('on');};
   e.addEventListener('pointerdown',on);
   e.addEventListener('pointerup',off);
@@ -48,16 +49,17 @@ stk.addEventListener('pointercancel',stkOff);
 stk.addEventListener('contextmenu',ev=>ev.preventDefault());
 if('ontouchstart' in window||navigator.maxTouchPoints>0)pad.style.display='block';
 function layoutPad(vw,vh,p){
-  const s=p?78:66,g=12;
+  const s=(p?78:66)*SET.bsz,g=12;
   const ss=Math.round(s*2.1);
-  stk.style.width=ss+'px';stk.style.height=ss+'px';stk.style.left='18px';stk.style.top=(vh-ss-34)+'px';
+  stk.style.width=ss+'px';stk.style.height=ss+'px';stk.style.left=(SET.left?vw-ss-18:18)+'px';stk.style.top=(vh-ss-34)+'px';
+  pad.style.setProperty('--bop',SET.bop);
   const pos={
     fire:[vw-s-18,vh-s-28],jump:[vw-2*s-g-22,vh-s-8],bomb:[vw-s-18,vh-2*s-g-34],slide:[vw-2*s-g-22,vh-2*s-g-14],out:p?[vw-s-18,vh-3*s-2*g-40]:[vw-3*s-2*g-30,vh-s-8]
   };
   for(const k in pos){
     const e=btns[k];
     e.style.width=s+'px';e.style.height=s+'px';
-    e.style.left=pos[k][0]+'px';e.style.top=pos[k][1]+'px';
+    e.style.left=(SET.left?vw-pos[k][0]-s:pos[k][0])+'px';e.style.top=pos[k][1]+'px';
     e.style.fontSize=Math.round(s*(k==='out'?.24:.32))+'px';
   }
 }
@@ -67,6 +69,9 @@ function fit(){
   let w,h;
   if(p){w=vw;h=vw*H/W;}else{const r=Math.min(vw/W,vh/H);w=W*r;h=H*r;}
   cv.style.width=w+'px';cv.style.height=h+'px';
+  RS=Math.max(1,Math.min(3,w*DPQuality.ratio/W));
+  const pw=Math.round(W*RS),ph=Math.round(H*RS);
+  if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph;if(typeof st!=='undefined'&&last)draw();}
   wrap.style.alignItems=p?'flex-start':'center';
   layoutPad(vw,vh,p);
 }

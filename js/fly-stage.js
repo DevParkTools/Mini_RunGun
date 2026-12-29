@@ -1,7 +1,7 @@
 const STARS=Array.from({length:90},(_,i)=>[(i*263)%W,(i*137)%H,1+(i%3)]);
 function ship(i){return{i,x:120,y:H/2-40+i*90,inv:150,hp:4,cd:0,bombs:10};}
 function startFly(){
-  st='fly';FLY={t:0,s:[ship(0)],en:[],b:[],eb:[],boss:null,die:0};
+  st='fly';bannerT=0;FLY={t:0,s:[ship(0)],en:[],b:[],eb:[],boss:null,die:0};
   if(P2)FLY.s.push(ship(1));
   en=[];bul=[];part=[];ex=[];items=[];rush=null;boss=null;bossOn=false;clearT=0;cam=0;P.dead=0;P.tank=null;sfx('pick');
 }

@@ -1,11 +1,11 @@
 function draw(){
-  cx.setTransform(SC,0,0,SC,0,0);
+  cx.setTransform(RS,0,0,RS,0,0);
   if(st==='title'){drawTitle();return;}
   if(st==='select'){drawSelect();return;}
   if(FLY&&st!=='clear'){drawFly();return;}
   drawBG();
-  const sx=shake>.5?(rnd()-.5)*shake:0,sy=shake>.5?(rnd()-.5)*shake:0;
-  cx.save();cx.translate(Math.round(-cam+sx),Math.round(sy));
+  const sh=SET.shake&&shake>.5?shake:0,sx=(rnd()-.5)*sh,sy=(rnd()-.5)*sh;
+  cx.save();cx.translate(Math.round((-cam+sx)*RS)/RS,Math.round(sy*RS)/RS);
   drawWorld();
   if(st==='drop')drawDrop();
   cx.restore();
@@ -47,9 +47,11 @@ const WARM=[['g','전진!',60,ORG_STOPS],['w','큰 거 나왔다!',72,RED_STOPS]
 let warmI=0;
 function warm(){if(warmI<WARM.length){const a=WARM[warmI++];bimg(a[0],a[1],a[2],a[3],DOUT);}}
 let last=0,acc=0;
+let padHid=false;
 function loop(t){
   requestAnimationFrame(loop);
-  const d=Math.min(100,t-last);last=t;acc=paused?0:acc+d;
+  let d=Math.min(100,t-last);last=t;
+  if(Math.abs(d-16.667)<1.5)d=16.667;acc=paused?0:acc+d;
   let n=0;
   while(acc>=16.667&&n<4){
     acc-=16.667;update();bgmPlay(bgmWant());
@@ -59,6 +61,7 @@ function loop(t){
   }
   bgmTick();
   if(st==='title'||st==='select'||st==='card')warm();
+  if(padHid!==(st==='title')){padHid=st==='title';pad.style.visibility=padHid?'hidden':'visible';}
   if(n>0)draw();
 }
-Promise.all([...[AIMG,TTL,...Object.values(BGI)].map(i=>i.decode().catch(()=>{})),Promise.race([Promise.all([document.fonts.load('40px "Black Han Sans"',FTXT),document.fonts.load('20px Jua',FTXT)]).catch(()=>{}),new Promise(r=>setTimeout(r,2500))])]).then(()=>{mkWhite();requestAnimationFrame(loop);});
+Promise.all([...[AIMG,TTL,BGI.beach_far,BGI.beach_mid,BGI.beach_gnd].map(i=>i.decode().catch(()=>{})),Promise.race([Promise.all([document.fonts.load('40px "Black Han Sans"',FTXT),document.fonts.load('20px Jua',FTXT)]).catch(()=>{}),new Promise(r=>setTimeout(r,2500))])]).then(()=>toBitmap(AIMG)).then(b=>{ASRC=b;requestAnimationFrame(loop);});

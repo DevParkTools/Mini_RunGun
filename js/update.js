@@ -31,7 +31,7 @@ function updDrop(){
 function update(){
   frame++;
   if(VS&&!vsTick())return;
-  if(press('mute')){mvol=mvol?0:(SET.vol||100)/200;setVol();}
+  if(press('mute')){SET.mute=SET.mute?0:1;setVol();saveSet();}
   if(st==='title'){
     cam+=1.2;titleT++;
     if(titleT>20&&(press('start')||press('fire')||press('jump')||tapped)){st='select';selT=0;confT=0;sfx('pick');}

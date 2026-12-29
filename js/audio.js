@@ -1,6 +1,6 @@
 let AC=null,NB=null;
-let MG=null,SG=null,mvol=SET.vol/200;
-function setVol(){if(MG){MG.gain.value=mvol;SG.gain.value=mvol*2;}}
+let MG=null,SG=null;
+function setVol(){if(MG){const k=SET.mute?0:1;MG.gain.value=SET.bgm*.5*k;SG.gain.value=SET.sfx*k;}}
 function ac(){
   if(AC){if(AC.state!=='running')AC.resume();return;}
   try{

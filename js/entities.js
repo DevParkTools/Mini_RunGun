@@ -111,6 +111,7 @@ function land(o,py){
   return false;
 }
 function disc(x,y,r,g){
-  g=g||cx;const q=1/SC;
+  if(!g||g===cx){cx.beginPath();cx.arc(x,y,Math.max(0,r),0,6.2832);cx.fill();return;}
+  const q=1/SC;
   for(let dy=-r;dy<r;dy+=q){const h=Math.sqrt(Math.max(0,r*r-(dy+q/2)*(dy+q/2)));g.fillRect(x-h,y+dy,h*2,q);}
 }

@@ -1,4 +1,7 @@
 let VS=null,vsMis=0;
+function toTitle(){
+  VS=null;P2=null;FLY=null;st='title';titleT=0;cam=0;mis=0;LEN=MS[0].len;CAMMAX=LEN-W;WATER=false;clearT=0;
+}
 function vsTick(){
   if(!VS.live)return false;
   if(st==='card'||st==='clear'||st==='drop'){
@@ -15,19 +18,12 @@ function vsSwarm(n){
   shake=14;sfx('boom');
 }
 
-let vsQuitAt=0;
-function vsQuit(){
-  const n=Date.now();
-  if(n-vsQuitAt<2500){mp.leave();return;}
-  vsQuitAt=n;
-  mp.toast('한 번 더 누르면 대전을 그만둡니다');
-}
 
 const mp=DPMulti.setup({
   game:'Mini_RunGun',version:1,title:'해충 박멸 대결',desc:'100초 동안 더 많이 잡으면 승리. 3,000점마다 상대 집으로 바퀴벌레를 몰아냅니다.',
-  rule:'score',time:100,aiScore:[6000,10500,18000],aiStep:100,attackEvery:3000,attackText:'옆집 바퀴벌레가 넘어왔다!',hudTop:64,
+  rule:'score',time:100,aiScore:[4000,7500,13000],aiStep:100,attackEvery:3000,attackText:'옆집 바퀴벌레가 넘어왔다!',hudTop:innerWidth>innerHeight?Math.round(Math.min(innerWidth/W,innerHeight/H)*92):64,
   theme:{accent:'#e8303a',accentInk:'#ffffff',bg:'#fff0c8',ink:'#2b1d1a',line:'#2b1d1a',font:'Jua,sans-serif'},
-  launcher:{text:'해충 박멸 대결',css:'right:96px;top:12px',when:()=>st==='title'||st==='select'},
+  launcher:{text:'해충 박멸 대결',css:'right:96px;top:12px',when:()=>(st==='title'||st==='select')&&!DPSettings.isOpen},
   onPrepare(m){
     VS=m;vsMis=Math.floor(m.rand()*5);
     P2=null;FLY=null;P=null;score=0;credits=3;lives=9;
@@ -37,9 +33,9 @@ const mp=DPMulti.setup({
   },
   getScore:()=>score,
   onAttack:vsSwarm,
-  onExit(){VS=null;P2=null;FLY=null;st='title';titleT=0;cam=0;mis=0;LEN=MS[0].len;CAMMAX=LEN-W;WATER=false;clearT=0;}
+  onExit:toTitle
 });
-DPRotate.button({css:'left:12px;top:10px',when:()=>st==='title'&&!paused&&!mp.busy});
+DPRotate.button({css:'left:12px;top:10px',when:()=>st==='title'&&!DPSettings.isOpen&&!mp.busy});
 {
   const s=document.createElement('style');
   s.textContent='@media(orientation:portrait){.launch{right:80px!important}.hud{top:calc(56.25vw + 72px)!important}}';

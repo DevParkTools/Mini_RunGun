@@ -1,4 +1,4 @@
-function tr(x,y){cx.translate(Math.round(x*SC)/SC,Math.round(y*SC)/SC);}
+function tr(x,y){cx.translate(Math.round(x*RS)/RS,Math.round(y*RS)/RS);}
 function pbox(){
   const p=P;
   if(p.tank){PB[0]=p.x-40;PB[1]=p.y-54;PB[2]=80;PB[3]=54;}
