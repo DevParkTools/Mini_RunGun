@@ -9,13 +9,13 @@ function pix(g){
 }
 const cv=document.getElementById('c'),cx=pix(cv.getContext('2d'));
 const wrap=document.getElementById('wrap'),pad=document.getElementById('pad'),stage=document.getElementById('stage');
-let ROT=false,paused=false;
+let paused=false;
 cv.width=W*SC; cv.height=H*SC;
 const rnd=Math.random;
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 function loadSet(){
-  const d={vol:100,rot:('ontouchstart' in window||navigator.maxTouchPoints>0)?1:0};
-  try{const o=JSON.parse(localStorage.getItem('sr_set'));if(o){if(typeof o.vol==='number')d.vol=clamp(o.vol,0,100);if(o.rot===0||o.rot===1)d.rot=o.rot;}}catch(e){}
+  const d={vol:100};
+  try{const o=JSON.parse(localStorage.getItem('sr_set'));if(o){if(typeof o.vol==='number')d.vol=clamp(o.vol,0,100);}}catch(e){}
   return d;
 }
 const SET=loadSet();

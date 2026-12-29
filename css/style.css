@@ -15,3 +15,4 @@ canvas{background:#ffd34a;display:block}
 .b.on{background:rgba(255,255,255,.45)}
 .stk{position:absolute;pointer-events:auto;border-radius:50%;background:rgba(43,29,26,.28);border:3px solid rgba(43,29,26,.7);touch-action:none}
 .kn{position:absolute;border-radius:50%;background:rgba(232,48,58,.9);border:3px solid #2b1d1a;width:38%;height:38%;left:31%;top:31%}
+@media (orientation:portrait){.stk{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}#wrap{top:60px}#gear{top:14px}.dp-rotate{top:14px!important}}

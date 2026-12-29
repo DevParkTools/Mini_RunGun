@@ -36,7 +36,6 @@ let stkId=-1;
 function stkSet(ev){
   const r=stk.getBoundingClientRect(),R=r.width/2;
   let dx=(ev.clientX-(r.left+R))/R,dy=(ev.clientY-(r.top+R))/R;
-  if(ROT){const t=dx;dx=dy;dy=-t;}
   const m=Math.hypot(dx,dy);if(m>1){dx/=m;dy/=m;}
   inp.left=dx<-.36?1:0;inp.right=dx>.36?1:0;inp.up=dy<-.4?1:0;inp.down=dy>.4?1:0;
   kn.style.transform='translate('+dx*R*.5+'px,'+dy*R*.5+'px)';
@@ -63,25 +62,13 @@ function layoutPad(vw,vh,p){
   }
 }
 function fit(){
-  const iw=innerWidth,ih=innerHeight;
-  ROT=SET.rot===1&&ih>iw;
-  const vw=ROT?ih:iw,vh=ROT?iw:ih,p=vh>vw;
+  const vw=innerWidth,vh=innerHeight,p=vh>vw;
   stage.style.width=vw+'px';stage.style.height=vh+'px';
-  stage.style.transform=ROT?'translateX('+iw+'px) rotate(90deg)':'none';
   let w,h;
   if(p){w=vw;h=vw*H/W;}else{const r=Math.min(vw/W,vh/H);w=W*r;h=H*r;}
   cv.style.width=w+'px';cv.style.height=h+'px';
   wrap.style.alignItems=p?'flex-start':'center';
   layoutPad(vw,vh,p);
-  vsFit();
-}
-function vsFit(){
-  const h=document.getElementById('dp-multi');
-  if(!h)return;
-  const iw=innerWidth,ih=innerHeight;
-  h.style.width=ROT?ih+'px':'0';h.style.height=ROT?iw+'px':'0';
-  h.style.transformOrigin='0 0';h.style.pointerEvents='none';
-  h.style.transform=ROT?'translateX('+iw+'px) rotate(90deg)':'none';
 }
 addEventListener('resize',fit);
 addEventListener('orientationchange',fit);

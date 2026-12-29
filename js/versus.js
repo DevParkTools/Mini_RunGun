@@ -39,9 +39,9 @@ const mp=DPMulti.setup({
   onAttack:vsSwarm,
   onExit(){VS=null;P2=null;FLY=null;st='title';titleT=0;cam=0;mis=0;LEN=MS[0].len;CAMMAX=LEN-W;WATER=false;clearT=0;}
 });
+DPRotate.button({css:'left:12px;top:10px',when:()=>st==='title'&&!paused&&!mp.busy});
 {
   const s=document.createElement('style');
-  s.textContent='.launch,.wrap{pointer-events:auto}';
+  s.textContent='@media(orientation:portrait){.launch{right:80px!important}.hud{top:calc(56.25vw + 72px)!important}}';
   document.getElementById('dp-multi').shadowRoot.appendChild(s);
 }
-vsFit();
